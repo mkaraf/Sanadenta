@@ -6,7 +6,8 @@ import { WorkerMailer } from 'worker-mailer';
  * Static pages are served straight from the assets directory (see `run_worker_first` in
  * wrangler.jsonc): this Worker only runs for /api/* requests. It handles the contact form
  * on /faq/ — validates the fields, verifies the Cloudflare Turnstile token and sends the
- * message to the clinic through its own Seznam mailbox (SMTP), with Reply-To set to the visitor.
+ * message to the clinic through the website's dedicated Seznam mailbox (SMTP), with Reply-To set
+ * to the visitor.
  *
  * Secrets (Cloudflare dashboard → Workers → sanadenta → Settings → Variables and secrets,
  * or `.dev.vars` locally): SMTP_PASSWORD, TURNSTILE_SECRET_KEY.
@@ -101,7 +102,8 @@ async function handleContact(request: Request, env: Env): Promise<Result> {
   ].join('\n');
 
   try {
-    // Send from the clinic's own mailbox to itself; Reply-To lets the clinic answer the visitor directly.
+    // Send from the website's own mailbox (SMTP_USER) to the clinic; Reply-To lets the clinic answer
+    // the visitor directly.
     await WorkerMailer.send(
       {
         host: env.SMTP_HOST,

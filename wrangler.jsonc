@@ -15,14 +15,15 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"],
   },
-  // Contact form: sent through the clinic's Seznam mailbox. Secrets SMTP_PASSWORD and
-  // TURNSTILE_SECRET_KEY are set in the Cloudflare dashboard (Settings → Variables and secrets),
-  // never in this file.
+  // Contact form: sent from a dedicated Seznam mailbox (SMTP_USER) to the clinic (CONTACT_TO).
+  // Secrets SMTP_PASSWORD (of SMTP_USER) and TURNSTILE_SECRET_KEY are set in the Cloudflare
+  // dashboard (Settings → Variables and secrets), never in this file. Plain vars below are
+  // re-applied on every deploy, so change them here, not in the dashboard.
   "vars": {
     "CONTACT_TO": "info@sanadenta.cz",
     "SMTP_HOST": "smtp.seznam.cz",
     "SMTP_PORT": "465",
-    "SMTP_USER": "info@sanadenta.cz",
+    "SMTP_USER": "web_sanadenta@seznam.cz",
     "SITE_ORIGIN": "https://www.sanadenta.cz",
   },
   "observability": {
