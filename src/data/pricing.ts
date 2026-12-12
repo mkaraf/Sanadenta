@@ -66,4 +66,32 @@ export const PRICES: PriceItem[] = [
     duration: 'Do 60 min',
     price: 2300,
   },
+  {
+    category: 'Bělení zubů',
+    name: 'Bělení BlancOne Click+ po hygieně',
+    specification: 'Ordinační bělení navazující na dentální hygienu, za zvýhodněnou cenu.',
+    duration: '30 min',
+    price: 1490,
+  },
+  {
+    category: 'Bělení zubů',
+    name: 'Bělení BlancOne Click+',
+    specification: 'Ordinační bělení jako samostatná návštěva, bez dentální hygieny.',
+    duration: '30 min',
+    price: 1750,
+  },
+  {
+    category: 'Bělení zubů',
+    name: 'Bělení BlancOne Touch+',
+    specification: 'Samostatné intenzivnější ordinační bělení pro výraznější a déletrvající zesvětlení zubů.',
+    duration: '70 min',
+    price: 3750,
+  },
+  {
+    category: 'Bělení zubů',
+    name: 'Domácí bělení',
+    specification: 'Cena zahrnuje návštěvu se zhotovením otisků a kompletní balíček pro domácí bělení.',
+    duration: '30 min',
+    price: 4050,
+  },
 ];
